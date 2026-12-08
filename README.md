@@ -1,66 +1,91 @@
-# AI_chatbot
-# Personal AI Chatbot - KashishBot 🤖
+# KashishBot — Personal AI Chatbot
 
-KashishBot is a **personal AI assistant** built using the **Groq API**.  
-It can chat with you, remember context, and perform small tasks like telling the time or jokes.  
-
----
+KashishBot is a small Python conversational assistant that uses the Groq API. It keeps recent messages in the conversation context and supports simple built-in commands.
 
 ## Features
 
-- **Memory/Context**: Remembers the last 20 messages for natural conversations.  
-- **Custom Persona**: Friendly, helpful, and sometimes playful AI assistant.  
-- **Command Shortcuts**:  
-  - `time` – Shows current system time.  
-  - `joke` – Tells a funny joke.  
-  - Easily extendable for new commands.  
-- **Environment Variables**: Securely stores your API key using a `.env` file.  
-- **Multi-turn Conversations**: AI remembers conversation history to provide context-aware replies.
+- Context-aware, multi-turn chat using the most recent 20 messages.
+- `time` command to show the computer's current local time.
+- `joke` command for a joke response.
+- API credentials loaded from a local `.env` file.
 
+## Requirements
 
+- Python 3.8 or later.
+- A Groq API key. Check Groq's current terms, availability, and usage limits before use.
 
-## Setup
+Dependencies are listed in [`AI-assistent/requirements.txt`](AI-assistent/requirements.txt).
 
-1. **Clone the repository**
+## Setup and run
 
-bash
-example : git clone https://github.com/yourusername/personal-ai-chatbot.git
-cd personal-ai-chatbot
+Clone this repository and enter the application directory:
 
+```bash
+git clone https://github.com/Kashish-coder06/AI_chatbot.git
+cd AI_chatbot/AI-assistent
+```
 
-2. **Install dependencies**
+Create and activate a virtual environment:
 
-bash
-pip install groq python-dotenv
+**Windows (PowerShell):**
 
-3. **Create a `.env` file**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-```env
+**macOS/Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create a local `.env` file in `AI-assistent/` with your own key:
+
+```text
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-4. **Run the chatbot**
+Replace the placeholder locally. Never commit a real key, paste it into an issue, or share it in screenshots or logs. If a real key was ever committed, revoke it with the provider and create a replacement; adding it to `.gitignore` does not remove it from Git history.
+
+Start the chatbot from the `AI-assistent/` directory:
 
 ```bash
 python main.py
 ```
-
----
 
 ## Usage
 
-* Start the chatbot:
+Enter a message in the terminal prompt. Use `time` or `joke` for the built-in commands. The assistant sends chat messages to the configured Groq API; do not enter sensitive personal or confidential information.
 
-```bash
-python main.py
+## Project structure
+
+```text
+AI_chatbot/
+├── AI-assistent/
+│   ├── main.py
+│   └── requirements.txt
+└── README.md
 ```
 
-* Chat with the assistant:
+## Limitations
 
-```
-You: Hello!
-AI: Hello! How can I help you today?
-```
+This is a learning project, not a production chatbot. Conversation context is limited to the most recent 20 messages, and responses depend on the configured provider and model. The project does not claim persistent memory between runs.
 
+## Future improvements
 
+- Add automated tests for command handling and message-context behavior.
+- Add a `.env.example` containing placeholder values only.
+- Document provider/model configuration and error handling.
+- Add clearer handling for missing or invalid API credentials.
 
+## Author
+
+[Kashish Kumari](https://github.com/Kashish-coder06)
