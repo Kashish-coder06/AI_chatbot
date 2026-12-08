@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+# Keep local environment files private; commit only placeholders
+.env.*
+!.env.example
+!.env.*.example
+.envrc
